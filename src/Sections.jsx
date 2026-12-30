@@ -1,5 +1,5 @@
 // ============================================================
-// Sections.jsx — Hero, About, Voices, Testimonials, FAQ, Contact
+// Sections.jsx — Nav, About, Voices, Testimonials, FAQ, Contact
 // Framer Motion entry animations were unreliable in this env — using CSS keyframes.
 // ============================================================
 
@@ -19,118 +19,21 @@ function Nav() {
     { href: '#contact', label: 'Contact' },
   ];
   return (
-    <nav className="nav-wrap" style={{
+    <nav className="nav-wrap on-silk silk" style={{
       position: 'sticky', top: 0, zIndex: 50,
-      background: 'var(--paper)',
-      backdropFilter: 'blur(8px)',
-      borderBottom: '1px solid var(--rule)',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       flexWrap: 'wrap', gap: 10,
     }}>
       <a href="#top" style={{ textDecoration: 'none', color: 'var(--ink)', display: 'flex', alignItems: 'baseline', gap: 10 }}>
-        <span className="display" style={{ fontSize: 20, fontStyle: 'italic', fontWeight: 500 }}>Alarmel Mangai</span>
+        <span className="display" style={{ fontSize: 'clamp(22px, 2vw, 28px)', fontWeight: 500 }}>Alarmel Mangai</span>
         <span className="mono" style={{ color: 'var(--ink-3)' }}>Voice Artist · Tamil</span>
       </a>
       <div className="nav-links" style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
         {links.map(l => (
-          <a key={l.href} href={l.href} className="mono" style={{ color: 'var(--ink-2)', textDecoration: 'none' }}>{l.label}</a>
+          <a key={l.href} href={l.href} className="mono" style={{ color: 'var(--ink-2)', textDecoration: 'none', padding: '8px 0' }}>{l.label}</a>
         ))}
       </div>
     </nav>
-  );
-}
-
-// ------------------------------------------------------------
-// HERO — passion-led, crisp
-// ------------------------------------------------------------
-function Hero() {
-  return (
-    <section
-      id="top"
-      aria-labelledby="hero-heading"
-      className="hero-grid"
-      style={{
-        padding: '36px var(--section-px) 52px',
-        maxWidth: 1280, margin: '0 auto',
-      }}
-    >
-      <div>
-        <div className="anim-up-sm">
-          <div className="mono" style={{ color: 'var(--accent)', marginBottom: 18 }}>
-            Chennai · தமிழ் Voice Artist
-          </div>
-        </div>
-
-        <h1
-          id="hero-heading"
-          className="display anim-up d1"
-          style={{
-            fontSize: 'clamp(44px, 7vw, 100px)',
-            lineHeight: 0.95,
-            margin: 0, fontWeight: 500,
-            letterSpacing: '-0.025em',
-          }}
-        >
-          Stories,<br/>
-          <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>told aloud</span><br/>
-          in Tamil.
-        </h1>
-
-        <p
-          className="anim-fade d4"
-          style={{
-            marginTop: 22, fontSize: 'var(--fs-body-lg)', lineHeight: 1.5,
-            color: 'var(--ink-2)', maxWidth: 520,
-            fontStyle: 'italic',
-          }}
-        >
-          A Tamil voice shaped by a lifetime of reading, reciting, and listening. I record audiobooks, children's stories, documentary and commercial work from a studio in Chennai.
-        </p>
-
-        <div
-          className="anim-up-sm d5"
-          style={{ marginTop: 26, display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}
-        >
-          <a href="#voices" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 10,
-            padding: '12px 20px', background: 'var(--ink)', color: 'var(--paper)',
-            textDecoration: 'none', fontFamily: 'JetBrains Mono', fontSize: 'var(--fs-mono)',
-            letterSpacing: '0.18em', textTransform: 'uppercase',
-          }}>
-            <span style={{ fontSize: 'var(--fs-caption)' }}>▶</span> Listen to the portfolio
-          </a>
-          <a href="#contact" className="mono" style={{ color: 'var(--ink-2)', textDecoration: 'underline', textUnderlineOffset: 4 }}>
-            Get in touch →
-          </a>
-        </div>
-      </div>
-
-      <div className="anim-scale" style={{ position: 'relative' }}>
-        <div style={{
-          position: 'absolute', inset: -10,
-          border: '1px solid var(--rule)',
-          borderRadius: 0, pointerEvents: 'none',
-        }} />
-        <img
-          src="assets/alarmel.jpg"
-          alt="Alarmel Mangai, Tamil voice artist and audiobook narrator, photographed at home in Chennai"
-          loading="eager"
-          width="520"
-          height="650"
-          style={{
-            width: '100%', height: 'auto', display: 'block',
-            maxHeight: '62vh', objectFit: 'cover',
-            filter: 'contrast(1.02) saturate(1.04)',
-          }}
-        />
-        <div style={{
-          marginTop: 10, fontStyle: 'italic', fontSize: 'var(--fs-caption)',
-          color: 'var(--ink-3)', textAlign: 'right',
-        }}>
-          Alarmel, photographed at home — Chennai, March 2026.
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -145,14 +48,13 @@ function Marquee() {
   ];
   return (
     <section style={{
-      borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)',
-      padding: '16px 0', overflow: 'hidden', background: 'var(--paper-2)',
+      padding: '16px 0', overflow: 'hidden', background: '#E9B949',
     }}>
       <div className="marquee-track" style={{ display: 'flex', gap: 32, whiteSpace: 'nowrap', width: 'fit-content' }}>
         {[...items, ...items, ...items, ...items].map((t, i) => (
           <span key={i} className="display" style={{
             fontSize: 'var(--fs-marquee)', fontStyle: t === '·' ? 'normal' : 'italic',
-            color: t === '·' ? 'var(--accent)' : 'var(--ink-2)',
+            color: '#5A0A24',
             fontWeight: 400,
           }}>{t}</span>
         ))}
@@ -169,7 +71,7 @@ function About() {
     <section id="about" aria-labelledby="about-heading" className="section-wrap">
       <div className="two-col-about" style={{ marginBottom: 36 }}>
         <div>
-          <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>§ About</div>
+          <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>About</div>
           <h2 id="about-heading" className="display" style={{
             fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1, margin: 0, fontWeight: 500,
             letterSpacing: '-0.02em',
@@ -227,15 +129,11 @@ function VoiceSamples({ playerStyle }) {
   const track = filtered[activeIdx] || filtered[0];
 
   return (
-    <section id="voices" aria-labelledby="voices-heading" className="section-wrap--full" style={{
-      background: 'var(--paper-2)',
-      borderTop: '1px solid var(--rule)',
-      borderBottom: '1px solid var(--rule)',
-    }}>
+    <section id="voices" aria-labelledby="voices-heading" className="section-wrap--full on-silk silk">
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 28, flexWrap: 'wrap', gap: 14 }}>
           <div>
-            <div className="mono" style={{ color: 'var(--accent)', marginBottom: 8 }}>§ Voice Samples · {TRACKS.length} Pieces</div>
+            <div className="mono" style={{ color: 'var(--accent)', marginBottom: 8 }}>Voice Samples · {TRACKS.length} Pieces</div>
             <h2 id="voices-heading" className="display" style={{ fontSize: 'clamp(32px, 4.6vw, 60px)', lineHeight: 1, margin: 0, fontWeight: 500, letterSpacing: '-0.02em' }}>
               The <em>portfolio.</em>
             </h2>
@@ -292,9 +190,9 @@ function VoiceSamples({ playerStyle }) {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                      <span className="display" style={{
-                        fontSize: 'var(--fs-body-sm)', lineHeight: 1.2,
-                        fontWeight: active ? 500 : 400,
+                      <span style={{
+                        fontSize: 'var(--fs-body)', lineHeight: 1.3,
+                        fontWeight: 600,
                         color: active ? 'var(--ink)' : 'var(--ink-2)',
                       }}>
                         {t.title}
@@ -314,10 +212,10 @@ function VoiceSamples({ playerStyle }) {
 
           <div
             key={track.id + '-' + playerStyle}
-            className="anim-up-sm"
+            className="anim-up-sm on-light"
             style={{
               background: 'var(--paper)',
-              padding: '28px 30px',
+              padding: 'clamp(20px, 2.4vw, 32px)',
               border: '1px solid var(--rule)',
             }}
           >
@@ -357,7 +255,7 @@ function Testimonials() {
   return (
     <section id="testimonials" aria-labelledby="testimonials-heading" className="section-wrap">
       <div style={{ marginBottom: 24 }}>
-        <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>§ From people I've worked with</div>
+        <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>From people I've worked with</div>
         <h2 id="testimonials-heading" className="display" style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1, margin: 0, fontWeight: 500, letterSpacing: '-0.02em' }}>
           Notes from <em>the booth.</em>
         </h2>
@@ -375,7 +273,7 @@ function Testimonials() {
             <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.55, color: 'var(--ink)', fontStyle: 'italic', margin: '10px 0 14px 0' }}>
               “{r.body}”
             </p>
-            <div className="display" style={{ fontSize: 'var(--fs-body-lg)', fontWeight: 500 }}>{r.name}</div>
+            <div style={{ fontSize: 'var(--fs-body-lg)', fontWeight: 700 }}>{r.name}</div>
             {r.role && <div className="mono" style={{ color: 'var(--ink-3)', marginTop: 3 }}>{r.role}</div>}
           </div>
         ))}
@@ -399,23 +297,21 @@ function Contact() {
   const whatsappHref = 'https://wa.me/' + phoneIntl + '?text=' +
     encodeURIComponent("Hi Alarmel, I'd like to reach out about voice-over work.");
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="section-wrap--full" style={{
-      background: 'var(--ink)', color: 'var(--paper)',
-    }}>
+    <section id="contact" aria-labelledby="contact-heading" className="section-wrap--full on-crimson silk">
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
-        <div className="mono" style={{ color: '#E8B987', marginBottom: 10 }}>§ Reach out</div>
+        <div className="mono" style={{ color: '#FFD567', marginBottom: 10 }}>Reach out</div>
         <h2 id="contact-heading" className="display" style={{
           fontSize: 'clamp(32px, 4.6vw, 60px)', lineHeight: 0.95, margin: 0,
           fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--paper)',
         }}>
-          Send a <em style={{ color: '#E8B987' }}>brief.</em>
+          Send a <em style={{ color: '#FFD567' }}>brief.</em>
         </h2>
         <p style={{ color: 'var(--paper-3)', fontSize: 'var(--fs-body)', lineHeight: 1.55, marginTop: 18, fontStyle: 'italic', opacity: 0.9 }}>
           For Tamil audiobooks, children's audio, brand films, documentary narration and commercial reads. I'll reply within two working days.
         </p>
 
-        <div style={{ marginTop: 28, borderTop: '1px solid rgba(245,239,227,0.2)', paddingTop: 18 }}>
-          <div className="mono" style={{ color: 'var(--paper-3)', marginBottom: 10, opacity: 0.7 }}>Direct</div>
+        <div style={{ marginTop: 28, borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: 18 }}>
+          <div className="mono" style={{ color: 'var(--paper-3)', marginBottom: 10, opacity: 0.9 }}>Direct</div>
           {[
             ['Email', email, 'mailto:' + email],
             ['WhatsApp', phoneDisplay, whatsappHref],
@@ -423,9 +319,9 @@ function Contact() {
           ].map(([k, v, href]) => (
             <div key={k} style={{
               display: 'flex', justifyContent: 'space-between',
-              padding: '10px 0', borderBottom: '1px solid rgba(245,239,227,0.15)',
+              padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.15)',
             }}>
-              <span className="mono" style={{ color: 'var(--paper-3)', opacity: 0.7 }}>{k}</span>
+              <span className="mono" style={{ color: 'var(--paper-3)', opacity: 0.9 }}>{k}</span>
               {href ? (
                 <a href={href} target="_blank" rel="noopener noreferrer" style={{
                   color: 'var(--paper)', fontStyle: 'italic',
@@ -444,7 +340,7 @@ function Contact() {
             { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alamelu-mangai-voice-artist/' },
           ].map(s => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="mono" style={{
-              padding: '8px 12px', border: '1px solid rgba(245,239,227,0.3)',
+              padding: '8px 12px', border: '1px solid rgba(255,255,255,0.3)',
               color: 'var(--paper-3)', textDecoration: 'none',
             }}>{s.label} ↗</a>
           ))}
@@ -489,7 +385,7 @@ function FAQ() {
     <section id="faq" aria-labelledby="faq-heading" className="section-wrap">
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 14 }}>
         <div>
-          <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>§ Frequently asked</div>
+          <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>Frequently asked</div>
           <h2 id="faq-heading" className="display" style={{
             fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1, margin: 0, fontWeight: 500, letterSpacing: '-0.02em',
           }}>
@@ -506,8 +402,8 @@ function FAQ() {
             borderBottom: '1px solid var(--rule)',
             padding: '14px 4px',
           }}>
-            <summary className="display" style={{
-              fontSize: 'var(--fs-summary)', fontWeight: 500, cursor: 'pointer',
+            <summary style={{
+              fontSize: 'var(--fs-summary)', fontWeight: 600, cursor: 'pointer',
               listStyle: 'none', display: 'flex', justifyContent: 'space-between',
               alignItems: 'baseline', gap: 16,
             }}>
@@ -529,13 +425,13 @@ function FAQ() {
 // ------------------------------------------------------------
 function Footer() {
   return (
-    <footer style={{ background: 'var(--ink)', color: 'var(--paper-3)', padding: '20px var(--section-px)', borderTop: '1px solid rgba(245,239,227,0.15)' }}>
+    <footer className="on-crimson" style={{ background: '#6E0B2A', padding: '20px var(--section-px)', borderTop: '1px solid rgba(255,255,255,0.15)' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 16 }}>
-        <div className="display" style={{ fontSize: 20, fontStyle: 'italic', color: 'var(--paper)' }}>Alarmel Mangai</div>
-        <div className="mono" style={{ opacity: 0.7 }}>© 2026 · Tamil voice artist · Chennai · India</div>
+        <div className="display" style={{ fontSize: 24, color: 'var(--paper)' }}>Alarmel Mangai</div>
+        <div className="mono" style={{ opacity: 0.9 }}>© 2026 · Tamil voice artist · Chennai · India</div>
       </div>
     </footer>
   );
 }
 
-export { Nav, Hero, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer };
+export { Nav, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer };

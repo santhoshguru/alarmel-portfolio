@@ -3,7 +3,8 @@
 // ============================================================
 
 import React from 'react';
-import { Nav, Hero, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer } from './Sections.jsx';
+import SareeHero from './SareeHero.jsx';
+import { Nav, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer } from './Sections.jsx';
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "playerStyle": "waveform"
@@ -75,6 +76,13 @@ function App() {
     return () => window.removeEventListener('message', onMsg);
   }, []);
 
+  // The hero and the portfolio each have a player: starting one pauses the other.
+  React.useEffect(() => {
+    const onPlay = (e) => document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
+    document.addEventListener('play', onPlay, true);
+    return () => document.removeEventListener('play', onPlay, true);
+  }, []);
+
   const updatePlayer = (s) => {
     setPlayerStyle(s);
     window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { playerStyle: s } }, '*');
@@ -82,9 +90,10 @@ function App() {
 
   return (
     <>
+      <div className="zari" aria-hidden="true" />
       <Nav />
       <main>
-        <Hero />
+        <SareeHero />
         <Marquee />
         <About />
         <VoiceSamples playerStyle={playerStyle} />

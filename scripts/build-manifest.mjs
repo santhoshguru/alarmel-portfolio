@@ -1,18 +1,21 @@
 // Build-time transform: public/portfolio.csv -> src/tracks.json
 // Reads the CSV, drops rows where Display=no, resolves MP3 durations, sorts by Order,
-// and emits the JSON that the React app imports. Exits non-zero on any missing file
+// measures how loud each recording is, and emits the JSON that the React app imports. Exits non-zero on any missing file
 // or malformed row so that broken data never reaches production.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'csv-parse/sync';
 import { parseFile as parseAudioFile } from 'music-metadata';
+import { MPEGDecoder } from 'mpg123-decoder';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CSV_PATH = resolve(ROOT, 'public/portfolio.csv');
 const AUDIO_DIR = resolve(ROOT, 'public/audio');
 const OUT_PATH = resolve(ROOT, 'src/tracks.json');
+const WEAVE_PATH = resolve(ROOT, 'src/weave.json'); // 120 values per recording: the saree patterns and waveforms
+const VOICE_PATH = resolve(ROOT, 'src/voice.json'); // 8 values a second: moves the shuttle while playing
 
 function isYes(v) {
   if (v == null) return true;
@@ -38,6 +41,32 @@ function hashString(str) {
   }
   return Math.abs(h) % 1_000_000;
 }
+
+const digit = (x) => Math.min(35, Math.floor(35 * Math.min(1, x))).toString(36);
+const mean = (a) => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+
+// Loudness of an MP3, scaled so the loudest speech is about 1. One base-36 digit per value.
+async function measure(buffer) {
+  const decoder = new MPEGDecoder();
+  await decoder.ready;
+  const { channelData: [pcm], sampleRate } = decoder.decode(new Uint8Array(buffer));
+  decoder.free();
+  const size = Math.floor(sampleRate / 8), loud = [];
+  for (let i = 0; i + size <= pcm.length; i += size) {
+    let sum = 0;
+    for (let k = i; k < i + size; k += 4) sum += pcm[k] * pcm[k];
+    loud.push(Math.sqrt(sum / (size / 4)));
+  }
+  if (!loud.length) throw new Error('no sound found');
+  const top = [...loud].sort((a, b) => a - b)[Math.floor(loud.length * 0.97)] || 1;
+  const picks = Array.from({ length: 120 }, (_, k) => {
+    const a = Math.floor((k * loud.length) / 120), b = Math.max(a + 1, Math.floor(((k + 1) * loud.length) / 120));
+    return mean(loud.slice(a, b)) / top;
+  });
+  return { picks: picks.map(digit).join(''), voice: loud.map(x => digit(x / top)).join('') };
+}
+
+const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {});
 
 async function main() {
   if (!existsSync(CSV_PATH)) {
@@ -104,6 +133,10 @@ async function main() {
     return a._csvIndex - b._csvIndex;
   });
 
+  // Only new or replaced recordings are measured; the rest are reused.
+  const oldWeave = readJson(WEAVE_PATH), oldVoice = readJson(VOICE_PATH), weave = {}, voice = {};
+  let measured = 0;
+
   const tracks = [];
   for (const entry of kept) {
     const { row, audioPath, filename } = entry;
@@ -117,6 +150,21 @@ async function main() {
     }
 
     const id = filename.replace(/\.[^.]+$/, '');
+    const bytes = statSync(audioPath).size;
+    if (oldWeave[id]?.bytes === bytes && oldVoice[id]) {
+      weave[id] = oldWeave[id];
+      voice[id] = oldVoice[id];
+    } else {
+      try {
+        const m = await measure(readFileSync(audioPath));
+        weave[id] = { bytes, picks: m.picks };
+        voice[id] = m.voice;
+        measured++;
+      } catch (err) {
+        console.error(`[build-manifest] could not read the sound in ${filename}: ${err.message}`);
+        process.exit(1);
+      }
+    }
     tracks.push({
       id,
       filename,
@@ -129,8 +177,11 @@ async function main() {
     });
   }
 
+  const lines = (o) => '{\n' + Object.entries(o).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n}\n';
+  writeFileSync(WEAVE_PATH, lines(weave), 'utf8');
+  writeFileSync(VOICE_PATH, lines(voice), 'utf8');
   writeFileSync(OUT_PATH, JSON.stringify(tracks, null, 2) + '\n', 'utf8');
-  console.log(`[build-manifest] wrote ${tracks.length} tracks to src/tracks.json`);
+  console.log(`[build-manifest] wrote ${tracks.length} tracks to src/tracks.json (${measured} newly measured)`);
 }
 
 main().catch((err) => {

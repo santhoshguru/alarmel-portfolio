@@ -20,6 +20,7 @@
     "@playwright/test": "^1.59.1",
     "@vitejs/plugin-react": "^4.3.3",
     "csv-parse": "^6.2.1",
+    "mpg123-decoder": "^1.0.3",
     "music-metadata": "^11.12.3",
     "vite": "^5.4.11"
   }

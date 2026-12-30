@@ -26,6 +26,8 @@ A few of the decisions I'd happily walk through in an interview:
 
 **Auto-extract, don't ask.** MP3 durations are read from the file headers during build. One less field for her to fill in. One less way for the displayed duration to drift from reality.
 
+**The saree is woven from the recordings.** Each pattern in the hero, and each waveform in the player, is the measured loudness of a real recording. The build measures any new or replaced MP3 by itself, so adding a recording adds a pattern.
+
 **Simpler-and-working beats clever-and-hacky.** The first pass had a Web Audio synthesizer generating tone-like "voice samples" as a placeholder — technically neat, practically useless. Once the real recordings arrived I deleted all of it and replaced it with a plain `<audio>` element. Fewer lines, more robust, and it does the only thing the user needs: play the file.
 
 ## The pipeline, end to end
@@ -49,6 +51,7 @@ Every `git push` regenerates the manifest, runs the build, and redeploys in abou
 
 - **Vite + React** — static single-page app
 - **`music-metadata`** — reads MP3 duration at build time
+- **`mpg123-decoder`** — measures loudness at build time
 - **`csv-parse`** — parses the manifest
 - **GitHub Pages** + **GitHub Actions** — build and deploy on every push
 - Total infrastructure cost: **$0/month**
