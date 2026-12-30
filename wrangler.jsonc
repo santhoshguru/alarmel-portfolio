@@ -3,14 +3,17 @@
   "name": "alarmel-portfolio",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "alarmel.stream", "custom_domain": true }],
+  "routes": [
+    { "pattern": "alarmel.stream", "custom_domain": true },
+    { "pattern": "www.alarmel.stream", "custom_domain": true }
+  ],
   // Keep the workers.dev address working too; adding a route turns it off.
   "workers_dev": true,
-  // `npm run build` writes ./dist and Cloudflare serves it as is. Only audio
-  // goes through the Worker, which adds support for seeking.
+  // `npm run build` writes ./dist and Cloudflare serves it as is. Only the home
+  // page (redirects) and audio (seeking) go through the Worker.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/audio/*"]
+    "run_worker_first": ["/", "/audio/*"]
   }
 }

@@ -1,8 +1,22 @@
-// Cloudflare's static asset server ignores Range requests, but browsers need
-// them to seek within a recording, and Safari needs them to play audio at all.
-// This runs only for /audio/* (see run_worker_first in wrangler.jsonc).
+// Runs only for the home page and /audio/* (see run_worker_first in
+// wrangler.jsonc). It does two things:
+//
+// 1. Sends http:// and www. visitors to https://alarmel.stream.
+// 2. Answers Range requests for audio. Cloudflare's static asset server ignores
+//    them, but browsers need them to seek within a recording, and Safari needs
+//    them to play audio at all.
+const HOST = 'alarmel.stream';
+
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const isOurs = url.hostname === HOST || url.hostname === `www.${HOST}`;
+    if (isOurs && (url.hostname !== HOST || url.protocol !== 'https:')) {
+      url.hostname = HOST;
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 301);
+    }
+
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 200) return asset;
 
