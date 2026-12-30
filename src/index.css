@@ -1,33 +1,53 @@
 /* ================================================================
-   EDITORIAL — the only theme. Cream paper, serif magazine.
-   Tamil glyphs fall back to Noto Serif Tamil automatically.
+   SIX YARDS — the only theme. A silk saree: peacock blue, crimson
+   and gold zari, with plain light sections between for reading.
    ================================================================ */
 
-:root {
-  --paper: #F2EADB;
-  --paper-2: #EDE3D0;
-  --paper-3: #E5D8BE;
-  --ink: #1B1612;
-  --ink-2: #4A3F33;
-  --ink-3: #7A6B58;
-  --rule: #C9B998;
-  --accent: #A8351F;
-  --accent-deep: #7A2412;
+:root, .on-light {
+  --paper: #FFFFFF;
+  --paper-2: #EDF3FD;
+  --paper-3: #D9E5F9;
+  --ink: #0B2559;
+  --ink-2: #2B4275;
+  --ink-3: #4C6294;
+  --rule: #BCCDEA;
+  --accent: #A5143F;
+  --accent-deep: #7A0C2C;
+}
 
-  --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', 'Times New Roman', serif;
-  --font-body: 'Spectral', 'Noto Serif Tamil', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Noto Serif Tamil', monospace;
+/* Sections on blue silk. */
+.on-silk {
+  --paper: #0A4BA8;
+  --paper-2: #0A4BA8;
+  --paper-3: #083A85;
+  --ink: #FFFFFF;
+  --ink-2: #F0F5FF;
+  --ink-3: #CFDFFA;
+  --rule: rgba(255, 255, 255, .3);
+  --accent: #FFD567;
+  --accent-deep: #E9B949;
+}
+/* Contact and footer: crimson, light text. */
+.on-crimson { --paper: #FFFFFF; --paper-3: #FFFFFF; }
+
+.on-light, .on-silk { color: var(--ink); }
+.on-silk { background-color: #0A4BA8; }
+.on-crimson { background-color: #A5143F; color: #FFFFFF; }
+
+:root {
+  --font-display: 'Rozha One', 'Hind Madurai', 'Tamil Sangam MN', serif;
+  --font-body: 'Hind Madurai', 'Tamil Sangam MN', system-ui, sans-serif;
   --display-weight: 500;
   --display-tracking: -0.01em;
 
   /* Type scale — every fontSize in the app pulls from here. */
-  --fs-body:     clamp(15px, 0.3vw + 14px, 17px);
-  --fs-body-lg:  clamp(16px, 0.4vw + 15px, 18px);   /* hero lede */
-  --fs-body-sm:  clamp(14px, 0.15vw + 13.5px, 15px); /* asides, meta */
-  --fs-caption:  13px;
-  --fs-mono:     11px;                               /* floor for mono labels */
+  --fs-body:     clamp(17px, 0.3vw + 16px, 20px);
+  --fs-body-lg:  clamp(18px, 0.4vw + 16px, 21px);
+  --fs-body-sm:  clamp(16px, 0.15vw + 15.5px, 17px); /* asides, meta */
+  --fs-caption:  15px;
+  --fs-mono:     15px;                               /* small labels */
   --fs-h3:       clamp(22px, 1.6vw + 16px, 30px);
-  --fs-summary:  clamp(17px, 0.7vw + 14px, 20px);
+  --fs-summary:  clamp(18px, 0.7vw + 15px, 22px);
   --fs-marquee:  clamp(18px, 2.5vw + 10px, 26px);
   --lh-body:     1.6;
 
@@ -57,10 +77,12 @@
    BASE
    ================================================================ */
 * { box-sizing: border-box; }
+html { scroll-padding-top: 60px; } /* menu links stop below the sticky menu */
 html, body {
   margin: 0; padding: 0;
   background: var(--paper); color: var(--ink);
-  overflow-x: hidden; /* safety net: a single runaway child shouldn't create page-level horizontal scroll */
+  overflow-x: clip; /* safety net against sideways scroll; unlike `hidden` it lets sticky parts stick */
+  font-synthesis: none; /* neither typeface has an italic, so never fake one */
 }
 body {
   font-family: var(--font-body);
@@ -70,7 +92,7 @@ body {
 }
 
 .display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
-.mono { font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: 0.18em; text-transform: uppercase; }
+.mono { font-family: var(--font-body); font-size: var(--fs-mono); font-weight: 600; }
 
 ::selection { background: var(--accent); color: var(--paper); }
 
@@ -102,13 +124,6 @@ body {
   padding: 12px var(--section-px);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
 .two-col-about {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -133,14 +148,12 @@ body {
 }
 
 @media (max-width: 1100px) {
-  .hero-grid { gap: 32px; }
   .two-col-about { gap: 28px; }
   .voices-grid { grid-template-columns: 240px 1fr; gap: 24px; }
   .testimonials-cols { column-gap: 22px; }
 }
 
 @media (max-width: 880px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .voices-grid { grid-template-columns: 1fr; gap: 20px; }
   .two-col-about { grid-template-columns: 1fr; gap: 18px; }
   .two-col-even { grid-template-columns: 1fr; gap: 18px; }
@@ -150,6 +163,72 @@ body {
   .testimonials-cols { column-count: 1; }
   .nav-wrap { padding: 10px var(--section-px); }
   .nav-links { gap: 14px !important; }
+}
+
+/* ================================================================
+   THE SAREE — hero, player band, woven patterns, zari borders
+   ================================================================ */
+.silk {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(0, 12, 60, .16) 0 1px, transparent 1px 3px);
+}
+.zari {
+  height: 60px;
+  background: #A5143F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='60'%3E%3Cpath fill='%23E9B949' fill-rule='evenodd' d='M0 8H30V11H0ZM0 49H30V52H0ZM15 16L28 30L15 44L2 30ZM15 23L8 30L15 37L22 30ZM0 27L3 30L0 33ZM30 27L27 30L30 33Z'/%3E%3C/svg%3E") repeat-x;
+}
+.saree-hero {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: 0 32px;
+  align-items: end;
+}
+.saree-words { padding: clamp(26px, 5vw, 80px) 0; }
+.saree-words h1 { margin: 0; font-weight: 400; font-size: clamp(64px, 10.1vw, 150px); line-height: .92; letter-spacing: -.01em; text-wrap: balance; }
+.saree-words p { margin: 28px 0 0; max-width: 27em; font-size: clamp(19px, 1.55vw, 22px); font-weight: 500; line-height: 1.5; text-wrap: pretty; }
+.saree-hero img { display: block; width: 100%; max-width: 640px; height: auto; justify-self: end; }
+
+.saree-band {
+  position: sticky; bottom: 0; z-index: 3;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+  padding: 14px clamp(18px, 5vw, 72px);
+  background: #A5143F; border-block: 8px solid #E9B949;
+}
+.saree-play {
+  flex: none; width: 50px; height: 50px; margin: 7px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: #E9B949; cursor: pointer; transform: rotate(45deg);
+}
+.saree-play svg { transform: rotate(-45deg); }
+.saree-title { flex: 1 1 190px; max-width: 320px; font-weight: 600; }
+.saree-title .display { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; }
+.saree-line { position: relative; flex: 4 1 300px; min-width: 0; height: 76px; }
+.saree-line svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.saree-line .played { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+.shuttle {
+  position: absolute; top: 50%; left: calc(var(--p, 0) * 100%);
+  width: 46px; height: 16px; margin: -8px 0 0 -23px; background: #FFFFFF;
+  clip-path: polygon(0 50%, 22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%);
+  transform: translateY(calc((var(--v, .4) - .4) * -30px));
+}
+.saree-weave { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); }
+.saree-weave button { height: 260px; margin: 0; padding: 0; border: 0; cursor: pointer; }
+.saree-weave svg { display: block; width: 100%; height: 100%; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.saree-play:focus-visible, .saree-weave button:focus-visible { outline-color: #FFFFFF; outline-offset: -3px; }
+
+@media (max-width: 760px) {
+  .saree-hero { grid-template-columns: 1fr; }
+  .saree-hero img { justify-self: center; }
+  html { scroll-padding-top: 100px; }
+  .saree-line { height: 46px; }
+  .shuttle { width: 32px; height: 13px; margin: -7px 0 0 -16px; }
+  .saree-weave { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .saree-weave button { height: 88px; }
 }
 
 /* ================================================================
@@ -168,6 +247,8 @@ body {
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) { .marquee-track, .anim-up, .anim-up-sm, .anim-scale { animation: none; } }
 
 @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 .vinyl-spin { animation: spin 4s linear infinite; }

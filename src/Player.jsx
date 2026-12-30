@@ -1,25 +1,19 @@
 // ============================================================
 // Player.jsx — waveform / vinyl / radio variants
-// Real audio playback via <audio>; the waveform is a decorative
-// deterministic shape seeded per-track.
+// Real audio playback via <audio>; the waveform is the measured
+// loudness of the recording (see data.jsx).
 // ============================================================
 
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { picksFor } from './data.jsx';
 
-// ------ deterministic pseudo-waveform shape (peaks per track) ------
-function waveShape(seed, bars = 140) {
-  const out = [];
-  let s = seed;
-  for (let i = 0; i < bars; i++) {
-    s = (s * 9301 + 49297) % 233280;
-    const r1 = s / 233280;
-    const t = i / bars;
-    const env = Math.sin(t * Math.PI) ** 0.6;
-    const detail = 0.55 + 0.45 * Math.sin(t * 17 + seed) * Math.cos(t * 9 + seed * 0.3);
-    const v = Math.max(0.08, env * (0.45 + 0.55 * r1) * (0.7 + 0.3 * detail));
-    out.push(Math.min(1, v));
-  }
-  return out;
+// ------ the recording's loudness, resampled to the number of bars that fit ------
+function waveShape(track, bars = 140) {
+  const p = picksFor(track), last = p.length - 1;
+  return Array.from({ length: bars }, (_, i) => {
+    const x = (i / (bars - 1)) * last, k = Math.floor(x);
+    return Math.max(0.05, p[k] + ((p[k + 1] ?? p[k]) - p[k]) * (x - k));
+  });
 }
 
 function TrackMeta({ track, idx, total }) {
@@ -130,6 +124,7 @@ function usePlayback(track) {
       onTimeUpdate,
       onLoadedMetadata,
       onEnded,
+      onPause: () => setIsPlaying(false), // e.g. the hero started playing
     },
     isPlaying, setIsPlaying,
     progress, setProgress: seekToFraction,
@@ -169,7 +164,7 @@ function WaveformPlayer({ track, idx, total }) {
              : containerWidth >= 600 ? 100
              : containerWidth >= 400 ? 70
              : 50;
-  const shape = useMemo(() => waveShape(track.seed, BARS), [track.seed, BARS]);
+  const shape = useMemo(() => waveShape(track, BARS), [track, BARS]);
 
   const seek = (e) => {
     const r = containerRef.current.getBoundingClientRect();
@@ -230,7 +225,7 @@ function WaveformPlayer({ track, idx, total }) {
               position: 'absolute', top: -4, bottom: -4,
               left: `${progress * 100}%`,
               width: 2, background: 'var(--ink)',
-              boxShadow: '0 0 0 3px rgba(168,53,31,0.15)',
+              boxShadow: '0 0 0 3px rgba(165,20,63,0.18)',
               pointerEvents: 'none',
               transition: 'left 0.05s linear',
             }}
@@ -238,8 +233,8 @@ function WaveformPlayer({ track, idx, total }) {
         </div>
         <div style={{
           display: 'flex', justifyContent: 'space-between', marginTop: 10,
-          fontFamily: 'JetBrains Mono, monospace', fontSize: 'var(--fs-mono)',
-          color: 'var(--ink-3)', letterSpacing: '0.1em'
+          fontSize: 'var(--fs-mono)',
+          color: 'var(--ink-3)'
         }}>
           <span>{fmt(progress * totalSec)}</span>
           <span>−{fmt(totalSec - progress * totalSec)}</span>
