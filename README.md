@@ -2,7 +2,7 @@
 
 A single-page site showcasing **52 voice samples in Tamil** — commercials, documentaries, children's audiobooks, Tamil short stories, devotional and classical recitations. Built for my mother, who has been recording for over two decades.
 
-🔊 **Live site:** https://santhoshguru.github.io/alarmel-portfolio/
+🔊 **Live site:** https://alarmel.stream/
 
 ---
 
