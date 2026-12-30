@@ -17,4 +17,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://santhoshguru.github.io/alarmel-portfolio/sitemap.xml
+Sitemap: https://alarmel.stream/sitemap.xml
