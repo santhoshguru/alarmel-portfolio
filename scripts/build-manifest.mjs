@@ -3,7 +3,8 @@
 // measures how loud each recording is, and emits the JSON that the React app imports. Exits non-zero on any missing file
 // or malformed row so that broken data never reaches production.
 
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'csv-parse/sync';
@@ -150,14 +151,16 @@ async function main() {
     }
 
     const id = filename.replace(/\.[^.]+$/, '');
-    const bytes = statSync(audioPath).size;
-    if (oldWeave[id]?.bytes === bytes && oldVoice[id]) {
+    // Compare contents, not size: many recordings are cut to the same length and size.
+    const mp3 = readFileSync(audioPath);
+    const hash = createHash('sha1').update(mp3).digest('hex').slice(0, 12);
+    if (oldWeave[id]?.hash === hash && oldVoice[id]) {
       weave[id] = oldWeave[id];
       voice[id] = oldVoice[id];
     } else {
       try {
-        const m = await measure(readFileSync(audioPath));
-        weave[id] = { bytes, picks: m.picks };
+        const m = await measure(mp3);
+        weave[id] = { hash, picks: m.picks };
         voice[id] = m.voice;
         measured++;
       } catch (err) {
