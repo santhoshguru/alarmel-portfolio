@@ -180,11 +180,11 @@ function WaveformPlayer({ track, idx, total }) {
     <div style={{ width: '100%' }}>
       <audio ref={audioRef} {...audioProps} />
       <TrackMeta track={track} idx={idx} total={total} />
-      <h2 className="display" style={{
+      <h3 className="display" style={{
         fontSize: 'clamp(28px, 4vw, 46px)', lineHeight: 1.05,
         margin: '14px 0 6px 0', color: 'var(--ink)',
         fontWeight: 500, letterSpacing: '-0.015em'
-      }}>{track.title}</h2>
+      }}>{track.title}</h3>
       <p style={{ color: 'var(--ink-2)', maxWidth: 620, fontSize: 'var(--fs-body)', lineHeight: 1.55, marginTop: 8 }}>
         {track.description}
       </p>
@@ -279,10 +279,10 @@ function VinylPlayer({ track, idx, total }) {
     <div style={{ width: '100%' }}>
       <audio ref={audioRef} {...audioProps} />
       <TrackMeta track={track} idx={idx} total={total} />
-      <h2 className="display" style={{
+      <h3 className="display" style={{
         fontSize: 'clamp(28px, 4vw, 46px)', lineHeight: 1.05,
         margin: '14px 0 6px 0', fontWeight: 500, letterSpacing: '-0.015em'
-      }}>{track.title}</h2>
+      }}>{track.title}</h3>
       <p style={{ color: 'var(--ink-2)', maxWidth: 620, fontSize: 'var(--fs-body)', lineHeight: 1.55 }}>{track.description}</p>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 28, flexWrap: 'wrap', minWidth: 0 }}>
@@ -350,10 +350,10 @@ function RadioPlayer({ track, idx, total }) {
     <div style={{ width: '100%' }}>
       <audio ref={audioRef} {...audioProps} />
       <TrackMeta track={track} idx={idx} total={total} />
-      <h2 className="display" style={{
+      <h3 className="display" style={{
         fontSize: 'clamp(28px, 4vw, 46px)', lineHeight: 1.05,
         margin: '14px 0 6px 0', fontWeight: 500
-      }}>{track.title}</h2>
+      }}>{track.title}</h3>
       <p style={{ color: 'var(--ink-2)', maxWidth: 620, fontSize: 'var(--fs-body)', lineHeight: 1.55 }}>{track.description}</p>
 
       <div style={{

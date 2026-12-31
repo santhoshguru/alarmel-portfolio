@@ -76,11 +76,16 @@ function SareeHero() {
 
       <div className="saree-hero">
         <div className="saree-words">
-          <h1 id="hero-heading" className="display">Six yards of story</h1>
-          <p>I’m Alarmel, a Tamil voice artist in Chennai. Every pattern on this saree is woven from the sound of my voice. Touch one to hear the story in it.</p>
+          <h1 id="hero-heading">
+            <span className="display">Six yards of story</span>{' '}
+            <span className="saree-who">Alarmel Mangai, Tamil voice artist and audiobook narrator in Chennai</span>
+          </h1>
+          <p>Every pattern on this saree is woven from the sound of my voice. Touch one to hear the story in it.</p>
         </div>
         <img
           src="assets/alarmel-cutout.webp"
+          srcSet="assets/alarmel-cutout-680.webp 680w, assets/alarmel-cutout.webp 900w"
+          sizes="(max-width: 760px) calc(100vw - 36px), min(42vw, 640px)"
           alt="Alarmel Mangai, Tamil voice artist and audiobook narrator, smiling in a blue silk saree with a gold border"
           width="900" height="883" loading="eager" fetchpriority="high"
         />
