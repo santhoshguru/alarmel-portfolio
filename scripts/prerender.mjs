@@ -3,7 +3,7 @@
 // then picks up the same HTML and makes it interactive (see src/main.jsx).
 //
 // Anything behind useMounted() is left out on purpose: the email address and
-// phone number (to avoid scrapers) and the testimonials.
+// phone number, to avoid scrapers.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createElement } from 'react';
