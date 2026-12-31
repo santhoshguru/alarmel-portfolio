@@ -1,5 +1,5 @@
 // ============================================================
-// Sections.jsx — Nav, About, Voices, Testimonials, FAQ, Contact
+// Sections.jsx — Nav, About, Voices, FAQ, Contact
 // Framer Motion entry animations were unreliable in this env — using CSS keyframes.
 // ============================================================
 
@@ -16,7 +16,6 @@ function Nav() {
   const links = [
     { href: '#about', label: 'About' },
     { href: '#voices', label: 'Portfolio' },
-    { href: '#testimonials', label: 'Testimonials' },
     { href: '#faq', label: 'FAQ' },
     { href: '#contact', label: 'Contact' },
   ];
@@ -230,62 +229,6 @@ function VoiceSamples({ playerStyle }) {
 }
 
 // ------------------------------------------------------------
-// TESTIMONIALS — customer reviews, with an "add your own" form
-// ------------------------------------------------------------
-const TESTIMONIALS = [
-  { name: 'Priya Ravindran', role: 'Children\'s publisher, Chennai', stars: 5, body: 'We sent her a manuscript on Thursday and had a full recording by Monday. She treats each story like it belongs to her — the care is audible.' },
-  { name: 'Karthik Subramanian', role: 'Documentary producer', stars: 5, body: 'Her Tamil narration has a weight to it that our film really needed. Unhurried. Observational. The takes came in remarkably clean.' },
-  { name: 'Rajesh Kumar', role: 'Brand manager, wellness', stars: 4, body: 'Warm, grandmotherly, trustworthy — exactly what our 30-second spot asked for. She took direction well and gave us three useable variants.' },
-  { name: 'Meenakshi Iyer', role: 'Mother of two', stars: 5, body: 'My children ask for "the Alarmel paatti story" every night. That is the review.' },
-];
-
-function Stars({ n, size = 13 }) {
-  return (
-    <div style={{ display: 'inline-flex', gap: 2 }}>
-      {[1,2,3,4,5].map(i => (
-        <svg key={i} width={size} height={size} viewBox="0 0 20 20" style={{ flexShrink: 0 }}>
-          <path d="M10 1.5l2.472 5.5 5.528.8-4 3.9.944 5.5L10 14.5l-4.944 2.7L6 11.7 2 7.8l5.528-.8z"
-            fill={i <= n ? 'var(--accent)' : 'transparent'}
-            stroke="var(--accent)" strokeWidth="1"/>
-        </svg>
-      ))}
-    </div>
-  );
-}
-
-function Testimonials() {
-  const mounted = useMounted();
-  return (
-    <section id="testimonials" aria-labelledby="testimonials-heading" className="section-wrap">
-      <div style={{ marginBottom: 24 }}>
-        <div className="mono" style={{ color: 'var(--accent)', marginBottom: 10 }}>From people I've worked with</div>
-        <h2 id="testimonials-heading" className="display" style={{ fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1, margin: 0, fontWeight: 500, letterSpacing: '-0.02em' }}>
-          Notes from <em>the booth.</em>
-        </h2>
-      </div>
-
-      <div className="testimonials-cols">
-        {mounted && TESTIMONIALS.map((r, i) => (
-          <div key={i} style={{
-            breakInside: 'avoid', marginBottom: 16,
-            padding: '18px 22px',
-            background: 'var(--paper)',
-            border: '1px solid var(--rule)',
-          }}>
-            <Stars n={r.stars} />
-            <p style={{ fontSize: 'var(--fs-body)', lineHeight: 1.55, color: 'var(--ink)', fontStyle: 'italic', margin: '10px 0 14px 0' }}>
-              “{r.body}”
-            </p>
-            <div style={{ fontSize: 'var(--fs-body-lg)', fontWeight: 700 }}>{r.name}</div>
-            {r.role && <div className="mono" style={{ color: 'var(--ink-3)', marginTop: 3 }}>{r.role}</div>}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-// ------------------------------------------------------------
 // CONTACT
 // ------------------------------------------------------------
 // Light obfuscation: email + phone are assembled at runtime so simple
@@ -411,4 +354,4 @@ function Footer() {
   );
 }
 
-export { Nav, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer };
+export { Nav, Marquee, About, VoiceSamples, FAQ, Contact, Footer };

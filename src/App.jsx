@@ -4,7 +4,7 @@
 
 import React from 'react';
 import SareeHero from './SareeHero.jsx';
-import { Nav, Marquee, About, VoiceSamples, Testimonials, FAQ, Contact, Footer } from './Sections.jsx';
+import { Nav, Marquee, About, VoiceSamples, FAQ, Contact, Footer } from './Sections.jsx';
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "playerStyle": "waveform"
@@ -97,7 +97,6 @@ function App() {
         <Marquee />
         <About />
         <VoiceSamples playerStyle={playerStyle} />
-        <Testimonials />
         <FAQ />
         <Contact />
       </main>
