@@ -16,7 +16,8 @@ const css = `
   nav, .saree-band, #top ~ *, footer, #top > .zari { display: none !important; }
   .saree-hero { height: 420px; padding: 0 56px; grid-template-columns: 520px 1fr; gap: 0; align-items: start; overflow: hidden; }
   .saree-words { padding: 62px 0 0; }
-  .saree-words h1 { font-size: 116px; }
+  .saree-words h1 .display { font-size: 116px; }
+  .saree-who { display: none; }
   .saree-words p { margin-top: 30px; font-size: 32px; font-weight: 600; line-height: 1.3; }
   .saree-hero img { width: 500px; margin: 14px 62px 0 0; }
   .saree-weave { border-top: 10px solid #E9B949; }

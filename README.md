@@ -28,6 +28,8 @@ A few of the decisions I'd happily walk through in an interview:
 
 **The saree is woven from the recordings.** Each pattern in the hero, and each waveform in the player, is the measured loudness of a real recording. The build measures any new or replaced MP3 by itself, so adding a recording adds a pattern.
 
+**The page is readable without JavaScript.** After the build, `scripts/prerender.mjs` writes the whole page into `index.html`, so search engines and AI assistants can read the biography, every recording and the FAQ. The email address, phone number and testimonials are still added in the browser.
+
 **Simpler-and-working beats clever-and-hacky.** The first pass had a Web Audio synthesizer generating tone-like "voice samples" as a placeholder — technically neat, practically useless. Once the real recordings arrived I deleted all of it and replaced it with a plain `<audio>` element. Fewer lines, more robust, and it does the only thing the user needs: play the file.
 
 ## The pipeline, end to end

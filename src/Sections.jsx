@@ -6,6 +6,8 @@
 import React from 'react';
 import { TRACKS, CATEGORIES } from './data.jsx';
 import Player from './Player.jsx';
+import { FAQS } from './faqs.js';
+import useMounted from './useMounted.js';
 
 // ------------------------------------------------------------
 // Top nav
@@ -76,7 +78,7 @@ function About() {
             fontSize: 'clamp(32px, 4.2vw, 56px)', lineHeight: 1, margin: 0, fontWeight: 500,
             letterSpacing: '-0.02em',
           }}>
-            A craft,<br/><em>long in the ear.</em>
+            A craft, <br/><em>long in the ear.</em>
           </h2>
         </div>
         <div style={{ paddingTop: 6 }}>
@@ -88,7 +90,7 @@ function About() {
             loved the sound of a story read aloud long before I recorded one — the pause before a surprise, the lilt of a well-placed word, the way a child leans in when a voice softens. Voice acting is the work I came to follow that love into, studied formally so affection could be met by craft.
           </p>
           <p style={{ fontSize: 'var(--fs-body)', lineHeight: 'var(--lh-body)', color: 'var(--ink-2)', marginTop: 14 }}>
-            My days now begin in a small quiet room with a microphone. I record in Tamil — children's stories mostly, but also audiobooks, documentary narration, commercials, character pieces and devotional recitation. I work slowly, listen closely, and never submit a take I wouldn't listen to twice.
+            My days now begin in a small quiet room with a microphone. I record in Tamil — children's stories mostly, but also audiobooks, documentary narration, commercials, character pieces and devotional recitation. I work slowly, listen closely, and never submit a take I wouldn't listen to twice. You may also find me as Alamelu Mangai.
           </p>
           <p style={{ fontSize: 'var(--fs-body)', lineHeight: 'var(--lh-body)', color: 'var(--ink-2)', marginTop: 14, fontStyle: 'italic' }}>
             (Before this life in sound, I spent a long, steady career in Indian banking. The patience it asked of me turned out to be the same the booth asks now.)
@@ -252,6 +254,7 @@ function Stars({ n, size = 13 }) {
 }
 
 function Testimonials() {
+  const mounted = useMounted();
   return (
     <section id="testimonials" aria-labelledby="testimonials-heading" className="section-wrap">
       <div style={{ marginBottom: 24 }}>
@@ -262,7 +265,7 @@ function Testimonials() {
       </div>
 
       <div className="testimonials-cols">
-        {TESTIMONIALS.map((r, i) => (
+        {mounted && TESTIMONIALS.map((r, i) => (
           <div key={i} style={{
             breakInside: 'avoid', marginBottom: 16,
             padding: '18px 22px',
@@ -288,9 +291,11 @@ function Testimonials() {
 // Light obfuscation: email + phone are assembled at runtime so simple
 // scrapers grepping for "@gmail.com" or contiguous phone digits miss them.
 // Determined scrapers that execute JS still see the assembled values.
+// They are also left out of the HTML written at build time (useMounted).
 const EMAIL_PARTS = ['alarmel', 'gmail.com'];
 const PHONE_PARTS = ['98408', '63730'];
 function Contact() {
+  const mounted = useMounted();
   const email = EMAIL_PARTS.join('@');
   const phoneDisplay = '+91 ' + PHONE_PARTS.join(' ');
   const phoneIntl = '91' + PHONE_PARTS.join('');
@@ -313,8 +318,7 @@ function Contact() {
         <div style={{ marginTop: 28, borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: 18 }}>
           <div className="mono" style={{ color: 'var(--paper-3)', marginBottom: 10, opacity: 0.9 }}>Direct</div>
           {[
-            ['Email', email, 'mailto:' + email],
-            ['WhatsApp', phoneDisplay, whatsappHref],
+            ...(mounted ? [['Email', email, 'mailto:' + email], ['WhatsApp', phoneDisplay, whatsappHref]] : []),
             ['Studio', 'Chennai · Tamil Nadu · India'],
           ].map(([k, v, href]) => (
             <div key={k} style={{
@@ -351,36 +355,9 @@ function Contact() {
 }
 
 // ------------------------------------------------------------
-// FAQ — common questions (paired with FAQPage JSON-LD in index.html)
+// FAQ — common questions (the text lives in faqs.js)
 // ------------------------------------------------------------
 function FAQ() {
-  const faqs = [
-    {
-      q: 'What languages do you record in?',
-      a: "Tamil — across literary, commercial, documentary, children's, character and devotional registers. Direction and correspondence can be in English or Tamil.",
-    },
-    {
-      q: 'Do you take remote voiceover work?',
-      a: 'Yes. I record from a treated home studio in Chennai and deliver broadcast-quality WAV or MP3 files — typically within two working days for short projects. Remote sessions across time zones by arrangement.',
-    },
-    {
-      q: 'What kinds of projects do you take on?',
-      a: "Tamil audiobooks, children's stories, audio drama, documentary narration, commercial spots, corporate films, IVR, devotional recitation, and dubbing for short-form and long-form media.",
-    },
-    {
-      q: 'Do you narrate long-form audiobooks?',
-      a: 'Yes. Full-length Tamil fiction and non-fiction, with distinct character voices, careful pacing, and clean, broadcast-ready takes. Prior titles are available on Storytel India and Audible.',
-    },
-    {
-      q: 'Where are you based?',
-      a: 'Chennai, Tamil Nadu, India. Remote clients worldwide by arrangement.',
-    },
-    {
-      q: 'How do I commission a voiceover or request a demo?',
-      a: 'Email the brief — length, register, deadline, and any reference voices — via the contact details on this site. Most enquiries receive a reply within two working days.',
-    },
-  ];
-
   return (
     <section id="faq" aria-labelledby="faq-heading" className="section-wrap">
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 14 }}>
@@ -397,7 +374,7 @@ function FAQ() {
         </div>
       </div>
       <div style={{ borderTop: '1px solid var(--rule)' }}>
-        {faqs.map((f, i) => (
+        {FAQS.map((f, i) => (
           <details key={i} style={{
             borderBottom: '1px solid var(--rule)',
             padding: '14px 4px',
